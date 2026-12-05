@@ -15,6 +15,9 @@ AUTOMATIC CONNECTION
 9. Open http://localhost:3000 (or the LAN URL printed in the terminal).
 10. The ESP sends a discovery heartbeat to Node automatically. The page should
     show “ESP8266 Connected” without entering an IP address.
+11. The web view now auto-detects Portrait / Landscape from the browser window.
+    Upload this matching ESP firmware too: scrolling text uses the selected 6x9
+    or 9x6 geometry and the orientation-aware LED map.
 
 NETWORK NOTES
 - ESP8266 and Node server must be on the same local network/subnet.
@@ -35,3 +38,10 @@ LED / POWER
 The ESP firmware stores the last still frame and scrolling-text configuration in
 EEPROM. Video playback itself requires the browser to keep sending frames; when
 the browser closes, the last received frame remains displayed.
+
+
+TEXT WIDTH UPDATE (v3)
+- Running text uses compact 4x5 characters instead of 5x5 characters.
+- The two middle font columns are merged; a one-column gap is retained.
+- This reduces text width while preserving the 5-row character height in both 6x9 and 9x6 layouts.
+- Upload the included ESP8266 firmware and restart the Node server after updating.

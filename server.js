@@ -21,7 +21,7 @@ function sendTicker(msg){
  const txt=String(msg.text||'').toUpperCase().replace(/[^A-Z0-9 .-]/g,'').slice(0,59).trim();if(!txt)return;
  const color=/^#[0-9a-f]{6}$/i.test(msg.color||'')?msg.color:'#00eaff';
  const map=Array.isArray(msg.map)&&msg.map.length===54?msg.map:Array.from({length:54},(_,i)=>i);
- const speed=Math.max(1,Math.min(10,Number(msg.speed)||5)),direction=msg.direction==='right'?1:0;
+ const speed=Math.max(1,Math.min(10,Number(msg.speed)||5)),direction=(msg.direction==='right'?1:0)|(msg.orientation==='horizontal'?2:0);
  const b=Buffer.alloc(64+Buffer.byteLength(txt,'ascii'));b.write('TXT2',0,'ascii');b[4]=speed;b[5]=direction;
  b[6]=parseInt(color.slice(1,3),16);b[7]=parseInt(color.slice(3,5),16);b[8]=parseInt(color.slice(5,7),16);
  for(let i=0;i<54;i++){const v=Number(map[i]);b[9+i]=Number.isInteger(v)&&v>=0&&v<54?v:255;}

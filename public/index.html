@@ -2,7 +2,7 @@
 <html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel54 Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#141c2e;--border:#2b3852;--text:#edf3ff;--muted:#a9b8d3;--accent:#6392ff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1020,#10192a);color:var(--text);font:15px system-ui,Arial;padding:clamp(10px,3vw,24px)}.wrap{max-width:1150px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}h1{margin:0;font-size:clamp(22px,5vw,30px)}h2{font-size:18px;margin:0 0 12px}.muted,.note{color:var(--muted)}.layout{display:grid;grid-template-columns: minmax(280px,1fr) minmax(280px,1fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:17px;margin-bottom:16px;min-width:0}.badge{background:#25385d;padding:7px 12px;border-radius:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;margin:12px 0 6px;color:#d9e4fa}input,select,button{font:inherit;border-radius:9px;border:1px solid var(--border);padding:11px;background:#0c1425;color:var(--text);max-width:100%}input[type=file]{width:100%}input[type=color]{width:100%;height:45px;padding:4px}input[type=range]{width:100%;padding:0}button{background:#315bb5;border:0;cursor:pointer;font-weight:650}button.secondary{background:#29364e}button.danger{background:#9c3344}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls button{flex:1}.status{margin-top:9px;overflow-wrap:anywhere}.drop{border:1px dashed #6682b7;border-radius:10px;padding:18px;text-align:center;color:var(--muted);margin-top:10px}.drop.drag{background:#1b3154}.mapping-info{font-size:13px;line-height:1.5;color:var(--muted)}canvas{width:100%;height:auto;max-height:650px;object-fit:contain;background:#05070b;border-radius:10px;touch-action:manipulation}hr{border:0;border-top:1px solid var(--border);margin:16px 0}small{color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}.two{grid-template-columns:1fr 1fr}}@media(max-width:380px){.two{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1020,#10192a);color:var(--text);font:15px system-ui,Arial;padding:clamp(10px,3vw,24px)}.wrap{max-width:1150px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}h1{margin:0;font-size:clamp(22px,5vw,30px)}h2{font-size:18px;margin:0 0 12px}.muted,.note{color:var(--muted)}.layout{display:grid;grid-template-columns: minmax(280px,1fr) minmax(280px,1fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:17px;margin-bottom:16px;min-width:0}.badge{background:#25385d;padding:7px 12px;border-radius:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;margin:12px 0 6px;color:#d9e4fa}input,select,button{font:inherit;border-radius:9px;border:1px solid var(--border);padding:11px;background:#0c1425;color:var(--text);max-width:100%}input[type=file]{width:100%}input[type=color]{width:100%;height:45px;padding:4px}input[type=range]{width:100%;padding:0}button{background:#315bb5;border:0;cursor:pointer;font-weight:650}button.secondary{background:#29364e}button.danger{background:#9c3344}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls button{flex:1}.status{margin-top:9px;overflow-wrap:anywhere}.drop{border:1px dashed #6682b7;border-radius:10px;padding:18px;text-align:center;color:var(--muted);margin-top:10px}.drop.drag{background:#1b3154}.mapping-info{font-size:13px;line-height:1.5;color:var(--muted)}canvas{width:100%;height:auto;max-height:650px;object-fit:contain;background:#05070b;border-radius:10px;touch-action:manipulation}hr{border:0;border-top:1px solid var(--border);margin:16px 0}.color-palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:7px;margin-top:9px}.color-chip{height:38px;padding:3px;border:2px solid #ffffff33;border-radius:8px;cursor:pointer}.effect-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.effect-grid>*{min-width:0}small{color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}.two{grid-template-columns:1fr 1fr}}@media(max-width:380px){.two{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <header><div><h1>🌈 Pixel54 Studio</h1><div class="muted">6 columns × 9 rows · 54 WS2812B LEDs · Text / Photo / Video</div></div><span class="badge">PC + Mobile</span></header>
 <div class="layout">
@@ -16,6 +16,13 @@
 <p class="mapping-info">દરેક cell એક LED છે. Orientation બદલવાથી content horizontal / vertical rotate થશે.</p>
 <label>Panel Orientation</label><select id="orientation"><option value="vertical">Vertical (6 columns × 9 rows)</option><option value="horizontal">Horizontal (9 columns × 6 rows)</option></select>
 <div class="controls"><button id="mapMode" class="secondary">🧭 Edit LED Wiring Map</button><button id="mapReset" class="secondary">Reset Zigzag Map</button></div><div id="mapState" class="status muted">Default zigzag map.</div></section></div>
+<section class="panel"><h2>🎨 Color & 100 LED Effects</h2>
+<label>તમારો મનપસંદ રંગ પસંદ કરો</label><div class="two"><input id="mainColor" type="color" value="#ff00cc"><button id="applyColor">આ રંગની લાઇટ કરો</button></div>
+<div class="color-palette" id="colorPalette"></div>
+<hr><div class="effect-grid"><div><label>100 Effects પસંદ કરો</label><select id="effectSelect"></select></div><div><label>Effect Speed</label><input id="effectSpeed" type="range" min="1" max="10" value="5"></div></div>
+<div class="controls"><button id="effectStart">▶ Start Effect</button><button id="effectStop" class="secondary">■ Stop Effect</button></div>
+<div id="effectStatus" class="status muted">Color અથવા 100 માંથી કોઈપણ effect પસંદ કરો.</div>
+</section>
 <section class="panel"><h2>🔤 Running Text</h2><label>English Text</label><input id="tickerText" maxlength="59" value="ADUCATE" placeholder="YOUR TEXT">
 <div class="two"><div><label>Text Color</label><input id="tickerColor" type="color" value="#00eaff"></div><div><label>Scroll Direction</label><select id="tickerDirection"><option value="left">Right → Left</option><option value="right">Left → Right</option></select></div></div>
 <label>Text Speed <span id="tickerSpeedLabel">5</span></label><input id="tickerSpeed" type="range" min="1" max="10" value="5">
@@ -25,7 +32,7 @@
 <script>
 const $=id=>document.getElementById(id),N=54,COLS=6,ROWS=9;
 const fileInput=$('file'),video=$('video'),preview=$('preview'),pctx=preview.getContext('2d'),work=$('work'),ctx=work.getContext('2d',{willReadFrequently:true});
-let ws=null,media=null,isVideo=false,playing=false,imageReady=false,raf=0,mediaUrl=null,editMap=false,nextMapLed=0;
+let ws=null,media=null,isVideo=false,playing=false,imageReady=false,raf=0,mediaUrl=null,editMap=false,nextMapLed=0,tickerConfig=null;
 const ledMap=Array(N).fill(-1),paintColors=Array(N).fill(null);
 const FONT={A:["01110","10001","10001","11111","10001"],B:["11110","10001","11110","10001","11110"],C:["01111","10000","10000","10000","01111"],D:["11110","10001","10001","10001","11110"],E:["11111","10000","11110","10000","11111"],F:["11111","10000","11110","10000","10000"],G:["01111","10000","10111","10001","01111"],H:["10001","10001","11111","10001","10001"],I:["11111","00100","00100","00100","11111"],J:["00111","00010","00010","10010","01100"],K:["10001","10010","11100","10010","10001"],L:["10000","10000","10000","10000","11111"],M:["10001","11011","10101","10001","10001"],N:["10001","11001","10101","10011","10001"],O:["01110","10001","10001","10001","01110"],P:["11110","10001","11110","10000","10000"],Q:["01110","10001","10001","10011","01111"],R:["11110","10001","11110","10010","10001"],S:["01111","10000","01110","00001","11110"],T:["11111","00100","00100","00100","00100"],U:["10001","10001","10001","10001","01110"],V:["10001","10001","10001","01010","00100"],W:["10001","10001","10101","11011","10001"],X:["10001","01010","00100","01010","10001"],Y:["10001","01010","00100","00100","00100"],Z:["11111","00010","00100","01000","11111"],"0":["01110","10001","10011","10101","01110"],"1":["00100","01100","00100","00100","01110"],"2":["01110","10001","00010","00100","11111"],"3":["11110","00001","00110","00001","11110"],"4":["00010","00110","01010","11111","00010"],"5":["11111","10000","11110","00001","11110"],"6":["01110","10000","11110","10001","01110"],"7":["11111","00001","00010","00100","00100"],"8":["01110","10001","01110","10001","01110"],"9":["01110","10001","01111","00001","01110"]," ":["00000","00000","00000","00000","00000"],"-":["00000","00000","11111","00000","00000"],".":["00000","00000","00000","00000","00100"]};
 let tickerOffset=0,tickerTimer=null;
@@ -39,6 +46,9 @@ $('connect').onclick=()=>{let ip=$('ip').value.trim();if(!/^(\d{1,3}\.){3}\d{1,3
 connect();
 window.addEventListener('pagehide',()=>sendJSON({type:'saveLast'}));
 function orientationDims(){return $('orientation').value==='horizontal'?{w:9,h:6}:{w:6,h:9}}
+function buildTickerMap(){const {w,h}=orientationDims(),out=Array(N).fill(255);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const base=mapIndex(x,y);out[y*w+x]=ledMap[base]>=0?ledMap[base]:255;}return out;}
+function sendTickerConfig(){if(!tickerConfig)return;sendJSON({type:'tickerStart',text:tickerConfig.text,color:tickerConfig.color,speed:tickerConfig.speed,direction:tickerConfig.direction,map:buildTickerMap(),orientation:$('orientation').value});}
+function syncOrientationFromView(){const next=window.innerWidth>window.innerHeight?'horizontal':'vertical';if($('orientation').value===next)return;$('orientation').value=next;drawAndSend();if(tickerConfig)sendTickerConfig();}
 function mapIndex(x,y){const {w,h}=orientationDims();let px=x,py=y;if(w===9){px=y;py=8-x;}return py*COLS+px}
 function sampleMedia(){ctx.clearRect(0,0,COLS,ROWS);let src=isVideo?video:media,ready=isVideo?video.readyState>=2:imageReady;if(!src||!ready)return;let sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;const {w,h}=orientationDims(),ratio=w/h,sr=sw/sh;let sx=0,sy=0,sw2=sw,sh2=sh;if(sr>ratio){sw2=sh*ratio;sx=(sw-sw2)/2}else{sh2=sw/ratio;sy=(sh-sh2)/2}let tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;tmp.getContext('2d').drawImage(src,sx,sy,sw2,sh2,0,0,w,h);let d=tmp.getContext('2d').getImageData(0,0,w,h).data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let i=(y*w+x)*4,idx=mapIndex(x,y);ctx.fillStyle=`rgb(${d[i]},${d[i+1]},${d[i+2]})`;ctx.fillRect(idx%COLS,Math.floor(idx/COLS),1,1)}}
 function frameSend(){let d=ctx.getImageData(0,0,COLS,ROWS).data,frame=Array.from({length:N},()=>[0,0,0]);for(let cell=0;cell<N;cell++){let led=ledMap[cell];if(led<0||led>=N)continue;let i=cell*4;frame[led]=paintColors[cell]?hexRgb(paintColors[cell]):[d[i],d[i+1],d[i+2]]}let b=new Uint8Array(166);b.set([80,88,53,52]);for(let i=0;i<N;i++)for(let k=0;k<3;k++)b[4+i*3+k]=frame[i][k];if(ws?.readyState===1)ws.send(b)}
@@ -51,12 +61,46 @@ $('file').onchange=()=>loadFile(fileInput.files[0]);$('drop').ondragover=e=>{e.p
 $('play').onclick=()=>{if(!media){$('status').textContent='પહેલા photo/video upload કરો.';return}sendJSON({type:'mediaPlay'});playing=true;if(isVideo)video.play().catch(()=>{});cancelAnimationFrame(raf);render()};
 $('pause').onclick=()=>{playing=false;cancelAnimationFrame(raf);if(isVideo)video.pause()};function stopMedia(){playing=false;cancelAnimationFrame(raf);if(isVideo)video.pause()}$('stop').onclick=()=>{stopMedia();ctx.clearRect(0,0,COLS,ROWS);frameSend();drawPreview()};
 $('brightness').oninput=e=>{$('brightLabel').textContent=e.target.value+'%';sendJSON({type:'brightness',value:Math.round(+e.target.value*2.55)})};$('speed').oninput=e=>{$('speedLabel').textContent=(e.target.value/100).toFixed(2)+'×';if(isVideo)video.playbackRate=+e.target.value/100};
-$('orientation').onchange=()=>drawAndSend();
+$('orientation').onchange=()=>{drawAndSend();if(tickerConfig)sendTickerConfig();};
+window.addEventListener('resize',syncOrientationFromView,{passive:true});window.addEventListener('orientationchange',()=>setTimeout(syncOrientationFromView,120));
 $('mapMode').onclick=()=>{editMap=!editMap;if(editMap){ledMap.fill(-1);nextMapLed=0;$('mapState').textContent='LED wiring order પ્રમાણે cells પર tap કરો.'}else $('mapState').textContent=`${nextMapLed}/54 cells mapped`;drawPreview();$('mapMode').textContent=editMap?'Finish Map':'🧭 Edit LED Wiring Map'};$('mapReset').onclick=defaultMap;
 preview.onpointerdown=e=>{let {w,h}=orientationDims(),r=preview.getBoundingClientRect(),x=Math.min(w-1,Math.floor((e.clientX-r.left)/r.width*w)),y=Math.min(h-1,Math.floor((e.clientY-r.top)/r.height*h)),idx=mapIndex(x,y);if(editMap){if(nextMapLed>=N)return;ledMap[idx]=nextMapLed++;$('mapState').textContent=`LED #${nextMapLed} mapped`;drawPreview()}else{paintColors[idx]=$('tickerColor').value;drawPreview();frameSend()}};
-function textColumns(t){let a=[];for(let ch of t.toUpperCase()){let g=FONT[ch]||FONT[' '];for(let x=0;x<5;x++)a.push(g.map(row=>row[x]==='1'));a.push([false,false,false,false,false])}return a}
+function textColumns(t){let a=[];for(let ch of t.toUpperCase()){let g=FONT[ch]||FONT[' '];for(let x of [0,1,2,4])a.push(g.map(row=>row[x]==='1'||(x===2&&row[3]==='1')));a.push([false,false,false,false,false])}return a}
 $('tickerSpeed').oninput=()=>$('tickerSpeedLabel').textContent=$('tickerSpeed').value;
-$('tickerStart').onclick=()=>{let txt=$('tickerText').value.toUpperCase().replace(/[^A-Z0-9 .-]/g,'').trim();if(!txt){$('tickerStatus').textContent='Text લખો.';return}sendJSON({type:'tickerStart',text:txt,color:$('tickerColor').value,speed:+$('tickerSpeed').value,direction:$('tickerDirection').value,map:ledMap});$('tickerStatus').textContent='ESP8266 પર running text શરૂ કર્યું: '+txt};
-$('tickerStop').onclick=()=>{sendJSON({type:'tickerStop'});$('tickerStatus').textContent='Text stopped.'};
-defaultMap();drawPreview();
+$('tickerStart').onclick=()=>{let txt=$('tickerText').value.toUpperCase().replace(/[^A-Z0-9 .-]/g,'').trim();if(!txt){$('tickerStatus').textContent='Text લખો.';return}tickerConfig={text:txt,color:$('tickerColor').value,speed:+$('tickerSpeed').value,direction:$('tickerDirection').value};sendTickerConfig();$('tickerStatus').textContent='ESP8266 પર '+$('orientation').value+' running text શરૂ કર્યું: '+txt};
+$('tickerStop').onclick=()=>{tickerConfig=null;sendJSON({type:'tickerStop'});$('tickerStatus').textContent='Text stopped.'};
+
+// Added: direct color control and 100 animated effects. Existing media/text/map features remain intact.
+let effectRaf=0,effectRunning=false,effectStarted=0;
+const paletteColors=['#ff0000','#00ff00','#0000ff','#ffffff','#ffff00','#ff00ff','#00ffff','#ff8000','#ff0080','#80ff00','#8000ff','#00ff80','#ff4040','#40ff40','#4080ff','#ffd700','#ff1493','#7fffd4','#ffa500','#adff2f'];
+const palette=$('colorPalette');
+paletteColors.forEach(c=>{const b=document.createElement('button');b.className='color-chip';b.style.background=c;b.title=c;b.onclick=()=>{$('mainColor').value=c;applySolidColor(c)};palette.appendChild(b)});
+for(let i=1;i<=100;i++){const o=document.createElement('option');o.value=i;o.textContent=`Effect ${String(i).padStart(2,'0')} · ${['Rainbow flow','Color pulse','Running dots','Wave','Sparkle','Color wipe','Comet','Breathing','Fire style','Twinkle'][((i-1)%10)]}`; $('effectSelect').appendChild(o)}
+function applySolidColor(color){stopEffects();tickerConfig=null;sendJSON({type:'tickerStop'});paintColors.fill(color);for(let i=0;i<N;i++){const x=i%COLS,y=Math.floor(i/COLS);ctx.fillStyle=color;ctx.fillRect(x,y,1,1)}frameSend();drawPreview();$('effectStatus').textContent='Selected color applied to all 54 LEDs.'}
+$('applyColor').onclick=()=>applySolidColor($('mainColor').value);
+function hsvToHex(h,s=1,v=1){h=((h%360)+360)%360;let c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c,r=0,g=0,b=0;if(h<60)[r,g,b]=[c,x,0];else if(h<120)[r,g,b]=[x,c,0];else if(h<180)[r,g,b]=[0,c,x];else if(h<240)[r,g,b]=[0,x,c];else if(h<300)[r,g,b]=[x,0,c];else[r,g,b]=[c,0,x];return '#'+[r,g,b].map(q=>Math.round((q+m)*255).toString(16).padStart(2,'0')).join('')}
+function stopEffects(){effectRunning=false;cancelAnimationFrame(effectRaf)}
+function drawEffectFrame(now){if(!effectRunning)return;const id=+$('effectSelect').value,base=$('mainColor').value,t=(now-effectStarted)/1000,speed=+$('effectSpeed').value/5;ctx.clearRect(0,0,COLS,ROWS);
+for(let i=0;i<N;i++){const x=i%COLS,y=Math.floor(i/COLS),p=i/N;let hue=(id*37+t*45*speed+p*360)%360,brightness=.9;
+const mode=(id-1)%10;
+if(mode===0)hue=(t*80*speed+i*11+id*17)%360;
+if(mode===1)brightness=.15+.85*(.5+.5*Math.sin(t*4*speed+i*.28));
+if(mode===2)brightness=((Math.floor(i+t*speed*9)%N)<4)?1:.04;
+if(mode===3)brightness=.15+.85*(.5+.5*Math.sin(y*.8-t*3*speed+x*.45));
+if(mode===4)brightness=(Math.sin(t*5*speed+i*12.989)*43758.5453%1+1)%1>.84?1:.08;
+if(mode===5)brightness=((i+Math.floor(t*speed*14))%N)<Math.max(2,Math.floor(t*speed*14)%N)?1:.04;
+if(mode===6){const head=(t*speed*13)%N;brightness=Math.max(.06,1-Math.abs(i-head));}
+if(mode===7)brightness=.12+.88*(.5+.5*Math.sin(t*2*speed));
+if(mode===8){hue=base;brightness=Math.max(.08,Math.min(1,(Math.sin((y*1.4-t*4*speed)+Math.sin(x+t))*0.5+.5)*1.25));}
+if(mode===9)brightness=((Math.sin(i*78.233+t*3.7*speed)*43758.5453)%1+1)%1>.7?1:.06;
+if(id>10){hue=(hue+(id-1)*13)%360;brightness=Math.max(.04,Math.min(1,brightness*(.55+.45*Math.sin(t*(1+(id%7)*.3)*speed+i*(.2+(id%5)*.07)))));}
+let color=(mode===8||id===100)?base:hsvToHex(hue,.95,Math.max(.04,Math.min(1,brightness)));
+if(mode!==8&&id!==100&&brightness<.15)color='#000000';
+ctx.fillStyle=color;ctx.fillRect(x,y,1,1);
+}
+frameSend();drawPreview();effectRaf=requestAnimationFrame(drawEffectFrame)}
+$('effectStart').onclick=()=>{stopMedia();stopEffects();tickerConfig=null;sendJSON({type:'tickerStop'});paintColors.fill(null);effectStarted=performance.now();effectRunning=true;$('effectStatus').textContent='Effect '+$('effectSelect').value+' running · 54 LEDs';effectRaf=requestAnimationFrame(drawEffectFrame)};
+$('effectStop').onclick=()=>{stopEffects();$('effectStatus').textContent='Effect stopped.'};
+
+defaultMap();syncOrientationFromView();drawPreview();
 </script></body></html>
